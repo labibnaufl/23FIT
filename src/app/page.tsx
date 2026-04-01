@@ -1,8 +1,8 @@
-import { CallToAction } from "@/components/Landing Page/CTA";
-import { Hero } from "@/components/Landing Page/Hero";
-import { Product } from "@/components/Landing Page/Product";
-import { Testimonials } from "@/components/Landing Page/Testimonial";
-import { TextScroll } from "@/components/Landing Page/Textscroll";
+import { CallToAction } from "@/components/landing-page/CTA";
+import { Hero } from "@/components/landing-page/Hero";
+import { Product } from "@/components/landing-page/Product";
+import { Testimonials } from "@/components/landing-page/Testimonial";
+import { TextScroll } from "@/components/landing-page/Textscroll";
 
 export default async function Home() {
   return (

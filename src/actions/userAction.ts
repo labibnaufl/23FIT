@@ -18,6 +18,8 @@ export async function syncUser() {
          },
       });
 
+      if (existingUser) return existingUser;
+
       const dbUser = await prisma.user.create({
          data: {
             clerkId:userId,

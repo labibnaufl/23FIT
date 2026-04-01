@@ -1,12 +1,12 @@
 'use server';
 
-import { getWorkoutByUser } from "@/actions server/history";
-import { WorkoutListClient } from "./HistoryClient";
+import { getWorkoutByUser } from "@/actions/history";
 import asset1 from '@/assets/Dumbell.png'
 import Image from "next/image";
-import { Button } from "../ui/button";
 import Link from "next/link";
 import { PlusIcon } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { WorkoutListClient } from "./HistoryClient";
 
 export const HistoryLatihan = async () => {
   const workouts = await getWorkoutByUser();
@@ -60,8 +60,8 @@ export const HistoryLatihan = async () => {
                   height={150}
                   src={asset1}
                   alt='dumbell 1'
-                  className="lg:block absolute  -left-[200px] -top-[50px] transform rotate-[-30deg]
-                  hidden blur-sm opacity-95" 
+                  className="hidden lg:block absolute  -left-[200px] -top-[50px] transform rotate-[-30deg]
+                   blur-sm opacity-95" 
                  />
               </div>
 
@@ -71,7 +71,7 @@ export const HistoryLatihan = async () => {
                 height={200}
                 src={asset1}
                 alt='dumbell 2'
-                className="lg:block absolute  -right-[250px] -top-[30px] transform rotate-[-30deg]
+                className="hidden lg:block absolute  -right-[250px] -top-[30px] transform rotate-[-30deg]
                 blur-sm opacity-95" 
               />
             </div>
@@ -82,7 +82,7 @@ export const HistoryLatihan = async () => {
                 height={250}
                 src={asset1}
                 alt='dumbell 3'
-                className="lg:block absolute  -left-[230px] -bottom-[20px] transform rotate-[-30deg]
+                className="hidden lg:block absolute  -left-[230px] -bottom-[20px] transform rotate-[-30deg]
                 blur-sm opacity-95" 
               />
             </div>
@@ -93,7 +93,7 @@ export const HistoryLatihan = async () => {
                 height={300}
                 src={asset1}
                 alt='dumbell 4'
-                className="lg:block absolute -right-[280px] 
+                className="hidden lg:block absolute -right-[280px] 
                 -bottom-[100px] transform rotate-[30deg]
                 blur-sm opacity-95" 
               />

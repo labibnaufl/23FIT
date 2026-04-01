@@ -6,11 +6,11 @@ import {
    DialogHeader, 
    DialogTitle, 
    DialogTrigger} from '@/components/ui/dialog';
-import { Button } from '../ui/button';
+import { Button } from '@/components/ui/button';
 import { EditIcon } from 'lucide-react';
 import { useState } from 'react';
-import { ExerciseItem } from '@/actions server/exerciseItem';
-import { updateWorkout } from '@/actions server/historyCRUD';
+import { ExerciseItem } from '@/actions/exerciseItem';
+import { updateWorkout } from '@/actions/historyCRUD';
 
 type Workout = {
    id: string;

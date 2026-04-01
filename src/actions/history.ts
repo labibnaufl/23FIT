@@ -2,7 +2,7 @@
 
 import prisma from "@/lib/prisma";
 import { currentUser } from "@clerk/nextjs/server";
-import { ExerciseItem } from "@/actions server/exerciseItem";
+import { ExerciseItem } from "@/actions/exerciseItem";
 
 export async function getWorkoutByUser() {
    const user = await currentUser();

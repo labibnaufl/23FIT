@@ -3,8 +3,9 @@
 import {
   HomeIcon,
   DumbbellIcon,
-  PhoneIcon,
+  FileClock,
   LogOutIcon,
+  ClipboardList,
   MenuIcon,
   MoonIcon,
   SunIcon,
@@ -87,8 +88,8 @@ function MobileNavbar() {
                   asChild
                   onClick={() => setShowMobileMenu(false)}
                 >
-                  <Link href="/contact">
-                    <PhoneIcon className="w-4 h-4" /> Hubungi Kami
+                  <Link href="/list">
+                    <ClipboardList className="w-4 h-4" /> Daftar Latihan
                   </Link>
                 </Button>
 
@@ -111,6 +112,17 @@ function MobileNavbar() {
                 >
                   <Link href="/exercise">
                     <DumbbellIcon className="w-4 h-4" /> Latihan
+                  </Link>
+                </Button>
+
+                <Button
+                  variant='ghost'
+                  className="flex items-center gap-3 justify-start"
+                  asChild
+                  onClick={() => setShowMobileMenu(false)}
+                >
+                  <Link href='/history'>
+                    <FileClock className="w-4 h-4"/> Riwayat Latihan
                   </Link>
                 </Button>
 

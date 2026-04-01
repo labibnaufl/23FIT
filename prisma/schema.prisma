@@ -33,6 +33,7 @@ model Workout{
   userId      String
   type        String
   title       String
+  time        Int
   createdAt   DateTime @default(now())
 
   //Relasi baru dengan Exercise
@@ -48,5 +49,7 @@ model Exercise {
   sets      Int
   reps      Int
   weight    Int
+
+
 
 }

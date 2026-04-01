@@ -8,7 +8,8 @@ import { ExerciseItem } from "./exerciseItem";
 export async function createWorkout(
   title: string,
   type: string,
-  exercises: ExerciseItem[]
+  exercises: ExerciseItem[],
+  time: number
 ) {
   const user = await currentUser();
   if (!user) throw new Error("Unauthorized");
@@ -17,6 +18,7 @@ export async function createWorkout(
     data: {
       title,
       type,
+      time,
       user: {
         connect: {
           clerkId: user.id,

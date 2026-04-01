@@ -1,11 +1,11 @@
 'use client';
 
 import { useState, useEffect, useTransition } from "react";
-import { ExerciseItem } from "@/actions server/exerciseItem";
-import { Button } from "../ui/button";
+import { ExerciseItem } from "@/actions/exerciseItem";
 import { Search, TrashIcon, EditIcon } from "lucide-react";
-import { deleteWorkout } from "@/actions server/historyCRUD";
+import { deleteWorkout } from "@/actions/historyCRUD";
 import { useRouter } from "next/navigation";
+import { Button } from "@/components/ui/button";
 import { EditWorkoutModal } from "./EditModal";
 
 type Workout = {
@@ -33,7 +33,7 @@ function DeleteWorkoutButton({id}: {id: string}) {
    return(
       <Button
          variant='destructive'
-         className="flex items-center gap 2"
+         className="flex items-center gap 2 bg-red-500 dark:bg-red-500"
          onClick={handleDelete}
          disabled={isPending}
          >
@@ -57,7 +57,7 @@ export function WorkoutListClient({workouts}: {workouts: Workout[] }) {
    return (
       <>
          {/* Search Bar */}
-         <div className='flex items-center bg-[#fffff3] w-[633px] px-4 py-2 mb-4 rounded-lg'>
+         <div className='flex items-center bg-[#fffff3] w-full max-w-2xl px-4 py-2 mb-4 rounded-lg'>
             <div className="flex flex-row items-center w-full mr-4">
                <input
                   className="bg-transparent text-sm font-medium outline-none w-full py-1"
@@ -76,35 +76,35 @@ export function WorkoutListClient({workouts}: {workouts: Workout[] }) {
 
          {/*Workout List*/}
          <div className='max-h-[400px] overflow-y-auto pr-2 scrollbar-custom'>
-                  <div className='space-y-4'>
-                     {filteredsWorkouts.map((workout) => (
-                        <div key={workout.id} className='border p-4 rounded-lg shadow bg-[#fffff3]'>
-                           <h2 className='text-lg font-semibold'>
-                              {workout.title}
-                           </h2>
-                           <p className="text-sm text-gray-500">
-                              {new Date(workout.createdAt).toLocaleDateString()}
-                           </p>
-                           <p className="text-sm text-gray-500">
-                              {workout.type}
-                           </p>
-                           <ul className='mt-2 list-disc list-inside'>
-                              {workout.exercise.map((ex) => (
-                                 <li className="mt-2 list-disc list-inside">
-                                    {ex.name} - {ex.sets } Set x {ex.reps} Repetisi ({ex.weight}kg)
-                                 </li>
-                              ))}
-                           </ul>
+            <div className='space-y-4'>
+                {filteredsWorkouts.map((workout) => (
+                  <div key={workout.id} className='border p-4 rounded-lg shadow bg-[#fffff3]'>
+                     <h2 className='text-lg font-semibold'>
+                        {workout.title}
+                     </h2>
+                     <p className="text-sm text-gray-500">
+                        {new Date(workout.createdAt).toLocaleDateString()}
+                     </p>
+                     <p className="text-sm text-gray-500">
+                        {workout.type}
+                     </p>
+                     <ul className='mt-2 list-disc list-inside'>
+                        {workout.exercise.map((ex) => (
+                           <li className="mt-2 list-disc list-inside">
+                              {ex.name} - {ex.sets } Set x {ex.reps} Repetisi ({ex.weight}kg)
+                           </li>
+                        ))}
+                     </ul>
 
-                           <div className="flex items-center gap-4 mt-4">
-                              <EditWorkoutModal workout={workout} />
-                              <DeleteWorkoutButton id={workout.id}/>
+                     <div className="flex items-center gap-4 mt-4">
+                         <EditWorkoutModal workout={workout} />
+                         <DeleteWorkoutButton id={workout.id}/>
 
-                           </div>
-                        </div>
-                     ))}
+                     </div>
                   </div>
-               </div>
+               ))}
+            </div>
+         </div>
       </>
    );
 }
